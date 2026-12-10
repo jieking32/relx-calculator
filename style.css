@@ -63,3 +63,19 @@ details.more{margin-top:14px}
 details.more summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 [hidden]{display:none!important}
 .disclaimer{font-size:12.5px;color:var(--ink2);padding:12px 4px 28px}
+
+/* 版本切换 与 快捷版 */
+.vnav{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding:3px;border-radius:999px;background:rgba(255,255,255,.14)}
+.vnav a{color:#fff;text-decoration:none;font-size:14px;padding:6px 16px;border-radius:999px;opacity:.85}
+.vnav a.on{background:#fff;color:var(--brand);font-weight:650;opacity:1}
+.tag{font-size:12px;font-weight:500;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}
+.quick{max-width:640px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:15px;flex:1 1 120px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+.qbig{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);margin:6px 0 10px}
+.qbig .l{font-size:13px;color:var(--ink2)}
+.qbig .v{font-size:34px;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+.qbig .d{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.metrics.two{grid-template-columns:1fr 1fr}
+.quick .note a,.disclaimer a{color:var(--accent)}

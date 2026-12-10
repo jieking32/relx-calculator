@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relx 借款能力计算器 · 快捷版</title>
+<meta name="theme-color" content="#0f3d6e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relx">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Relx 借款能力计算器 <span class="tag">快捷版</span></h1>
+    <p class="sub">澳洲服务能力估算 · AUD · 内部使用</p>
+    <nav class="vnav" aria-label="版本切换">
+      <a href="index.html">完整版</a>
+      <a href="quick.html" class="on" aria-current="page">快捷版</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap quick">
+  <section class="card">
+    <h2>快速输入</h2>
+    <div class="fld"><span>申请类型</span>
+      <div class="seg" role="group" aria-label="申请类型">
+        <button type="button" data-mode="single" class="on" aria-pressed="true">单身</button>
+        <button type="button" data-mode="joint" aria-pressed="false">夫妻 / 两人</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <label class="fld"><span>受抚养人数</span>
+        <select id="qDep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+      <label class="fld"><span id="qInc1Lbl">年收入（税前）</span><input id="qInc1" inputmode="decimal" placeholder="0"></label>
+      <label class="fld" id="qInc2Wrap" hidden><span>申请人 2 年收入（税前）</span><input id="qInc2" inputmode="decimal" placeholder="0"></label>
+      <label class="fld"><span>现有贷款月供合计</span><input id="qLoans" inputmode="decimal" placeholder="0"></label>
+      <label class="fld"><span>信用卡额度合计</span><input id="qCards" inputmode="decimal" placeholder="0"></label>
+      <label class="fld"><span>利率（%/年，可选）</span><input id="qRate" inputmode="decimal" placeholder="6.0"></label>
+    </div>
+    <dl class="props"><dt>评估利率</dt><dd id="qAssess"></dd></dl>
+    <p class="note">其余按完整版默认：生活费取 HEM 估算基准；无加班、租金、HECS/HELP；评估缓冲 3%；30 年本息。</p>
+  </section>
+
+  <section class="card result-card" id="qResult" aria-live="polite">
+    <h2>测算结果</h2>
+    <div class="qbig">
+      <div class="l">最大借款额</div>
+      <div class="v" id="qMax">$0</div>
+      <div class="d" id="qMaxD"></div>
+    </div>
+    <div class="metrics two">
+      <div class="metric"><div class="v" id="qPmt">$0.00</div><div class="l">实际利率月供</div><div class="d" id="qPmtD"></div></div>
+      <div class="metric"><div class="v" id="qDti">—</div><div class="l">DTI</div><div class="d" id="qDtiD"></div></div>
+    </div>
+    <p class="note">需精算请用 <a href="index.html">完整版</a>。</p>
+  </section>
+
+  <aside class="disclaimer">
+    <strong>内部估算，不构成贷款审批意见。</strong>
+    快捷版只使用少量输入，结果与完整版在相同输入下一致；各贷款机构的折扣、HEM 口径和评估方式不同，实际可贷额以贷款机构审批为准。
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="quick.js"></script>
+</body>
+</html>
