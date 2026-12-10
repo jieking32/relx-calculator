@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relx 借款能力计算器</title>
+<meta name="theme-color" content="#0f3d6e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relx">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Relx 借款能力计算器</h1>
+    <p class="sub">澳洲服务能力估算 · AUD · 内部使用</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card result-card" id="resultTop" aria-live="polite"></section>
+
+  <div class="layout">
+    <div class="col">
+      <section class="card">
+        <div class="card-h"><h2>申请人收入</h2><button class="btn quiet" id="resetAll" type="button">重置全部输入</button></div>
+        <label class="fld"><span>申请类型</span>
+          <select data-path="mode"><option value="single">单身</option><option value="joint">联名（两人）</option></select>
+        </label>
+        <div id="applicants"></div>
+      </section>
+
+      <section class="card">
+        <h2>家庭与生活费</h2>
+        <div class="grid2">
+          <label class="fld"><span>受抚养人数</span>
+            <select data-path="dependants"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </label>
+          <label class="fld"><span>申报生活费（月）</span><input data-path="declaredExp" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>覆盖 HEM（月，可选）</span><input data-path="hemOverride" inputmode="decimal" id="hemOverride" placeholder=""></label>
+          <label class="fld"><span>邮编（可选，仅备注）</span><input data-path="postcode" inputmode="numeric" placeholder="例如 6000"></label>
+        </div>
+        <p class="note">采用生活费 = max(申报生活费, HEM 估算基准)。HEM 无公开官方完整表，查表数字是下方可编辑的估算，不是官方数据。</p>
+        <dl class="props"><dt>查表 HEM（月，估算）</dt><dd data-out="hemLookup"></dd><dt>采用生活费（月）</dt><dd data-out="living"></dd></dl>
+      </section>
+
+      <section class="card">
+        <h2>现有负债</h2>
+        <div class="grid2">
+          <label class="fld"><span>其他住房贷款月供</span><input data-path="homeRepay" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>其他住房贷款余额（可选，用于 DTI）</span><input data-path="homeBal" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>车贷 / 个人贷款月供</span><input data-path="personalRepay" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>车贷 / 个人贷款余额（可选，用于 DTI）</span><input data-path="personalBal" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>信用卡额度合计</span><input data-path="cardLimit" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>其他月供</span><input data-path="otherRepay" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <dl class="props"><dt id="cardLbl">信用卡评估月供</dt><dd data-out="cardRepay"></dd><dt>现有负债合计（月）</dt><dd data-out="existing"></dd></dl>
+      </section>
+
+      <section class="card">
+        <h2>贷款条件</h2>
+        <div class="grid2">
+          <label class="fld"><span>实际利率（%/年）</span><input data-path="rate" inputmode="decimal"></label>
+          <label class="fld"><span>评估缓冲（%，APRA）</span><input data-path="buffer" inputmode="decimal"></label>
+          <label class="fld"><span>贷款期限（年）</span><input data-path="term" inputmode="decimal"></label>
+          <label class="fld"><span>还款方式</span>
+            <select data-path="repayType"><option value="pi">本息 P&amp;I</option><option value="io">只还利息 IO</option></select>
+          </label>
+        </div>
+        <label class="chk"><input type="checkbox" data-path="useFloor"><span>启用利率下限（floor rate）</span></label>
+        <div data-if="useFloor"><label class="fld"><span>利率下限（%/年）</span><input data-path="floor" inputmode="decimal"></label></div>
+        <div data-if="repayType=io"><label class="chk"><input type="checkbox" data-path="ioAssessPi"><span>只还利息按本息（P&amp;I）评估（更接近多数机构做法）</span></label></div>
+        <dl class="props"><dt>当前评估利率</dt><dd data-out="assessRate"></dd></dl>
+      </section>
+
+      <section class="card">
+        <h2>房产与成数</h2>
+        <div class="grid2">
+          <label class="fld"><span>房价</span><input data-path="price" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>首付金额</span><input data-path="deposit" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <p class="note">填写房价与首付后可查看拟借额、LVR，以及 LVR 高于门槛时是否可能需要 LMI。不会用 LVR 上限截断服务能力。</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card"><h2>收支明细</h2><div class="tablewrap" id="breakdown"></div></section>
+      <section class="card"><h2>利率敏感性</h2><div id="sens"></div></section>
+
+      <section class="card">
+        <div class="card-h"><h2>假设与 HEM 基准</h2><button class="btn quiet" id="resetAssump" type="button">恢复默认假设</button></div>
+        <p class="note">所有参数可按机构口径修改。税率、Medicare 与 HECS/HELP 默认为 ATO 2025–26 年度居民标准；HEM 为内部估算基准，不是官方数据。</p>
+        <div class="grid2">
+          <label class="fld"><span>加班/奖金/提成折扣（%）</span><input data-path="otShade" inputmode="decimal"></label>
+          <label class="fld"><span>租金收入折扣（%）</span><input data-path="rentShade" inputmode="decimal"></label>
+          <label class="fld"><span>其他收入折扣（%）</span><input data-path="otherShade" inputmode="decimal"></label>
+          <label class="fld"><span>信用卡评估（额度的 %/月）</span><input data-path="cardPct" inputmode="decimal"></label>
+          <label class="fld"><span>DTI 提示门槛（倍）</span><input data-path="dtiLimit" inputmode="decimal"></label>
+          <label class="fld"><span>LMI 门槛 LVR（%）</span><input data-path="lmiLvr" inputmode="decimal"></label>
+        </div>
+        <h3>HEM 月度基准（估算，可编辑）</h3>
+        <p class="note warn">这些数字是便于内部估算的近似值，绝非 Melbourne Institute 或任何贷款机构的官方 HEM。请按自己使用的参考表更新。按家庭类型与应税年收入合计分档。</p>
+        <div class="tablewrap"><table class="hem" id="hemTable"></table></div>
+        <details class="more">
+          <summary>税务与 HECS/HELP（2025–26，可编辑）</summary>
+          <div class="grid2" id="taxFields"></div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <aside class="disclaimer">
+    <strong>内部估算，不构成贷款审批意见。</strong>
+    本工具供 Relx 内部使用。最大借款额是按上述可编辑假设做的服务能力估算，各贷款机构的折扣、HEM 口径、评估利率、利率下限和承诺计入方式均不相同，实际可贷额以贷款机构审批为准。
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
