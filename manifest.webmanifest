@@ -1,0 +1,26 @@
+{
+  "name": "Relx 借款能力计算器",
+  "short_name": "Relx",
+  "description": "澳洲借款能力（服务能力）内部估算工具",
+  "lang": "zh-Hans",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f3d6e",
+  "theme_color": "#0f3d6e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
